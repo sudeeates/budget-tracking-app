@@ -1,0 +1,7 @@
+﻿build/
+.dart_tool/
+bin/
+obj/
+.vs/
+.gradle/
+*.sqlite

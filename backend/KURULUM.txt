@@ -1,0 +1,99 @@
+WEBSUDE - AKILLI HARCAMA & BUTCE TAKIP
+Backend (C# / ASP.NET Core .NET 8)  +  Frontend (Flutter)
+==========================================================
+
+KLASORLER
+  WebSharp\                 -> Backend (Visual Studio cozumu: WebSharp.sln)
+  flutter_application_1\    -> Flutter uygulamasi
+  1-Backend-Baslat.bat      -> Backend'i komut satirindan baslatir
+  2-Flutter-Baslat.bat      -> Flutter uygulamasini Chrome'da acar
+
+
+1) GEREKLI PROGRAMLAR (yeni bilgisayarda bir kez kurulur)
+----------------------------------------------------------
+  a) Visual Studio 2022 (17.8 veya ustu)
+     Kurulumda "ASP.NET ve web gelistirme" is yukunu isaretle.
+     (Bu is yuku .NET 8 SDK'yi da kurar.)
+     Sadece .bat ile calistiracaksan VS sart degil; .NET 8 SDK yeterli:
+     https://dotnet.microsoft.com/download/dotnet/8.0
+
+  b) Git for Windows        : https://git-scm.com/download/win
+     (Flutter, Git olmadan calismaz.)
+
+  c) Flutter SDK            : https://docs.flutter.dev/get-started/install/windows
+     - Ornegin C:\flutter klasorune cikar.
+     - C:\flutter\bin yolunu Windows "Path" ortam degiskenine ekle.
+     - Yeni bir komut penceresinde "flutter doctor" yazarak kontrol et.
+
+  d) Google Chrome          (uygulama Chrome'da calisir)
+
+  e) (Istege bagli) VS Code + "Flutter" eklentisi
+
+
+2) ZIP'I DOGRU YERE CIKAR  (EN COK HATA BURADA OLUYOR)
+----------------------------------------------------------
+  - Zip'e sag tikla -> "Tumunu ayikla" -> hedef: C:\
+    Sonuc: C:\WebSude-Tam-Proje\...
+  - Dosyalari zip'in ICINDEN ACMA, once mutlaka ayikla.
+  - Masaustu / Belgeler / OneDrive klasorlerine cikarma.
+    OneDrive "build" klasorunu kilitliyor ve Flutter hata veriyor.
+  - Yolda Turkce karakter veya bosluk olmamasi en saglikli: C:\WebSude-Tam-Proje
+
+
+3) CALISTIRMA SIRASI
+----------------------------------------------------------
+  ADIM 1 - BACKEND
+    Yol A (Visual Studio):
+      C:\WebSude-Tam-Proje\WebSharp\WebSharp.sln dosyasini ac -> F5.
+      Tarayicida Swagger acilirsa backend hazir.
+    Yol B (.bat):
+      1-Backend-Baslat.bat dosyasina cift tikla. Pencereyi KAPATMA.
+      Kontrol: tarayicida http://localhost:5000/swagger
+
+    Veritabani (SQLite, websharp.db) ilk calistirmada kendiliginden olusur.
+
+  ADIM 2 - FLUTTER
+    Backend acikken 2-Flutter-Baslat.bat dosyasina cift tikla.
+    Ya da komut penceresinde:
+      cd C:\WebSude-Tam-Proje\flutter_application_1
+      flutter pub get
+      flutter run -d chrome
+    ONEMLI: flutter komutlarini flutter_application_1 klasorunun ICINDE calistir
+    (pubspec.yaml dosyasinin oldugu klasor).
+
+
+4) GIRIS BILGILERI
+----------------------------------------------------------
+  Kullanici: sude.ates     Sifre: 123456
+  veya "Hizli Demo Girisi" butonu.
+
+
+5) SIK KARSILASILAN HATALAR
+----------------------------------------------------------
+  "One or more projects ... were not loaded correctly" (VS)
+     -> Zip ayiklanmadan acilmis ya da VS 17.8'den eski / ASP.NET is yuku yok.
+        Visual Studio Installer'dan guncelle ve is yukunu ekle.
+
+  "Sunucuya baglanilamadi" (Flutter)
+     -> Backend calismiyor. Once Adim 1'i yap, pencereyi acik birak.
+
+  "'flutter' is not recognized" / "git not found"
+     -> Flutter veya Git kurulu degil ya da Path'e eklenmemis. Bolum 1'e bak.
+        Path'i degistirdikten sonra komut penceresini kapatip yeniden ac.
+
+  "No pubspec.yaml file found"
+     -> Yanlis klasordesin. flutter_application_1 icine gir.
+
+  build klasoru silinemiyor / erisim reddedildi
+     -> Proje OneDrive'da. C:\ altina tasi.
+
+  Port 5000 dolu
+     -> WebSharp\src\WebSharp.Api\Properties\launchSettings.json icinde 5000'i
+        baska bir sayiyla degistir; ayni sayiyi
+        flutter_application_1\lib\services\api_servisi.dart icinde de degistir.
+
+
+6) ANDROID EMULATOR (istege bagli)
+----------------------------------------------------------
+  Uygulama emulatorde otomatik olarak http://10.0.2.2:5000 adresini kullanir;
+  internet izinleri AndroidManifest.xml'de hazir. Komut: flutter run -d emulator-5554
